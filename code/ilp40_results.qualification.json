@@ -1,0 +1,8 @@
+{
+  "backend": "ortools",
+  "fixture_sha256": "b177009d84f74619dbe1f963381b0a8b67e8c5e36c3b08dff2103f18fd41ecf5",
+  "ilp_sha256": "cd1b96d472cad45888e7e631addc63a2cf1d2e72a24dc12acf4d788f9d851f4f",
+  "passed": 40,
+  "result_sha256": "f98e89fc2f87553c88ed6e43378034c5717c2ce3700a44050cbbddfd7a882f97",
+  "total": 40
+}
