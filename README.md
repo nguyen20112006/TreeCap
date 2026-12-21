@@ -12,17 +12,27 @@ TreeCap decides whether a two-layer routing region can be routed within a given 
 | `code/ilp.py`, `code/flow.py` | Integer program (OR-Tools 9.15 with HiGHS) |
 | `code/engine/instances.zip` | Test and practice instances; unzip into `code/engine/instances/` before running |
 | `code/engine/` | Tree enumeration (`trees.cpp`), exact single-net prices (`price.cpp`) and the cap decision |
-| `code/kiem_duong_di_day.py` | Independent route checker (directions, blocked vertices, disjointness, connectivity, via count) |
+| `code/check_routes.py` | Independent route checker (directions, blocked vertices, disjointness, connectivity, via count) |
 | `code/run_experiment.py`, `code/benchmark_worker.py`, `code/process_guard.py` | Experiment runner: one pinned CPU, 2 GiB and 300 s per run, Windows Job Objects |
 | `code/select_sample.py` | Draws the locked sample (seed 20261221) from the region table |
-| `code/bo_112_day_du.json` | The 112 locked regions; one is unrepresentable, 111 are solved |
-| `code/Danh_sach_20_bo_lap.txt` | The 20 regions drawn for the repeated runs |
+| `code/boards_112.json` | The 112 locked regions; one is unrepresentable, 111 are solved |
+| `code/repeat_boards_20.txt` | The 20 regions drawn for the repeated runs |
 | `code/tests/` | Unit tests and small generated boards |
 | `results/locked_sample_112.csv` | Locked sample list, SHA-256 `4207e1cd3522285ba0ad70ea76f50beda94c341d84f1b4b51f857e51ad0b7a78` |
 | `results/flat_results.csv` | One row per run (513 runs): status, outcome, vias, bounds, times, memory, proof status |
 | `figures/draw_figures.py` | Draws Figures 3 and 8 of the article as TikZ from `flat_results.csv` and checks the numbers quoted in the text |
 
-Some file and message names are in Vietnamese.
+File names and program messages were translated into English after the experiments; the code and data files are otherwise unchanged (`code/boards_112.json`, `code/boards_40.json` and the result files have the same SHA-256 as in the runs). Some keys inside the data files are short Vietnamese words and are kept so that the hashes still match:
+
+| Key | Meaning |
+|---|---|
+| `o_chan` | blocked cells |
+| `giu_cho` | cells reserved for a one-pin net |
+| `via_co_dinh` | fixed vias up to metal 2, added to the reported count |
+| `bo`, `dap_an` | region and expected answer (ILP qualification set) |
+| `rong`, `cao`, `dau_noi`, `doan` | width, height, pins and segments (route checker input) |
+
+The region table of 1,362 regions that `select_sample.py` reads is available from the author on request.
 
 ## Requirements
 
@@ -38,15 +48,21 @@ The official runner requires Windows, because it limits memory and CPU with Job 
 Find the minimum number of vias for one region:
 
 ```
-python -X utf8 code/chay.py code/bo_mau.json tree 60
+python -X utf8 code/solve_board.py code/sample_board.json tree 60
 ```
 
 `tree` runs TreeCap and `plain` the direct SAT model; the last argument is the time limit in seconds.
 
+Run the tests for blocked and reserved cells (small synthetic regions and the sample region):
+
+```
+python -X utf8 code/tests/test_blocked_cells.py
+```
+
 Check routes:
 
 ```
-python -X utf8 code/kiem_duong_di_day.py <route.json or directory>
+python -X utf8 code/check_routes.py <route.json or directory>
 ```
 
 Redraw the figures and check the numbers in the text:
